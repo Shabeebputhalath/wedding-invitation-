@@ -1,0 +1,6 @@
+{
+  "name": "Ameen & Fathima — Digital Wedding Invitation",
+  "description": "A luxury minimal digital wedding invitation for Ameen and Fathima, 20 December 2026 in Malappuram, Kerala.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
