@@ -12,6 +12,13 @@ export interface WeddingEventConfig {
   mapsQuery: string;
 }
 
+export interface GalleryPhotoConfig {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+}
+
 export interface WeddingThemeConfig {
   gradientStart: string;
   gradientMid: string;
@@ -29,6 +36,11 @@ export interface WeddingConfig {
     heroKicker: string;
     invitationMessage: string;
     footerQuote: string;
+  };
+  gallery: {
+    sectionTitle: string;
+    heading: string;
+    photos: GalleryPhotoConfig[];
   };
   wedding: {
     sectionTitle: string;
@@ -61,6 +73,12 @@ export interface WeddingConfig {
     title: string;
     description: string;
   };
+  music: {
+    enabled: boolean;
+    trackLabel: string;
+    /** Optional path to a custom MP3/WAV file (e.g. '/audio/wedding-theme.mp3'). Leave empty to use built-in ambient piano. */
+    customAudioUrl?: string;
+  };
   theme: WeddingThemeConfig;
 }
 
@@ -77,6 +95,36 @@ export const weddingConfig: WeddingConfig = {
     invitationMessage:
       'Together with our families,\nwe invite you to celebrate our special day.',
     footerQuote: 'Two hearts, one beautiful beginning.',
+  },
+  gallery: {
+    sectionTitle: 'MOMENTS TOGETHER',
+    heading: 'Our Story in Frames',
+    photos: [
+      {
+        id: 'courtyard',
+        src: '/src/assets/images/couple_golden_courtyard_1795878889410.jpg',
+        alt: 'Ameen and Fathima smiling together in a sunlit heritage courtyard in Kerala',
+        caption: 'Golden afternoon in the courtyard',
+      },
+      {
+        id: 'archway',
+        src: '/src/assets/images/couple_twilight_archway_1795878890532.jpg',
+        alt: 'Ameen and Fathima walking hand in hand beneath warm lantern-lit stone archways at twilight',
+        caption: 'Evening walk beneath the lanterns',
+      },
+      {
+        id: 'mehndi',
+        src: '/src/assets/images/couple_hands_mehndi_1795878891171.jpg',
+        alt: 'Close-up of Ameen and Fathima holding hands with intricate mehndi henna and warm candlelight',
+        caption: 'A quiet promise in candlelight',
+      },
+      {
+        id: 'terrace',
+        src: '/src/assets/images/couple_evening_terrace_1795878891316.jpg',
+        alt: 'Ameen and Fathima standing together on a palatial stone terrace overlooking Kerala palms at sunset',
+        caption: 'Dusk over the Malappuram hills',
+      },
+    ],
   },
   wedding: {
     sectionTitle: 'THE BIG DAY',
@@ -145,6 +193,11 @@ export const weddingConfig: WeddingConfig = {
     title: 'Ameen & Fathima — Wedding Invitation | 20 December 2026',
     description:
       'Together with our families, Ameen and Fathima invite you to celebrate our wedding on 20 December 2026 at Grand Palace Convention Centre, Malappuram.',
+  },
+  music: {
+    enabled: true,
+    trackLabel: 'Ambient Instrumental',
+    customAudioUrl: '',
   },
   theme: {
     gradientStart: '#380D20',

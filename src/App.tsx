@@ -1,7 +1,8 @@
 import { MotionConfig } from 'motion/react';
-import { CSSProperties, useEffect, useState } from 'react';
+import { CSSProperties, useEffect, useRef, useState } from 'react';
 import { EventDetailsSection } from './components/EventDetailsSection';
 import { Footer } from './components/Footer';
+import { GallerySection } from './components/GallerySection';
 import { HeroSection } from './components/HeroSection';
 import {
   REMINDER_STORAGE_KEY,
@@ -13,6 +14,7 @@ import { TopBar } from './components/TopBar';
 import { VenueSection } from './components/VenueSection';
 import { WeddingDetailsSection } from './components/WeddingDetailsSection';
 import { weddingConfig } from './config/weddingConfig';
+import { AmbientMusicPlayer } from './utils/ambientAudio';
 import { calculateCountdown, CountdownTime } from './utils/invitationHelpers';
 
 export default function App() {
@@ -20,6 +22,8 @@ export default function App() {
     calculateCountdown(weddingConfig.wedding.targetDateISO),
   );
   const [isReminderOpen, setIsReminderOpen] = useState(false);
+  const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const audioPlayerRef = useRef<AmbientMusicPlayer | null>(null);
   const [savedReminder, setSavedReminder] =
     useState<SavedReminderPreference | null>(() => {
       try {
@@ -77,6 +81,35 @@ export default function App() {
     }
   }, [savedReminder]);
 
+  // Dispose ambient music player cleanly on unmount
+  useEffect(() => {
+    return () => {
+      audioPlayerRef.current?.dispose();
+      audioPlayerRef.current = null;
+    };
+  }, []);
+
+  const handleToggleMusic = async () => {
+    if (!audioPlayerRef.current) {
+      audioPlayerRef.current = new AmbientMusicPlayer(
+        weddingConfig.music.customAudioUrl,
+      );
+    }
+    const player = audioPlayerRef.current;
+
+    if (isMusicPlaying) {
+      player.pause();
+      setIsMusicPlaying(false);
+    } else {
+      try {
+        await player.start();
+        setIsMusicPlaying(true);
+      } catch {
+        setIsMusicPlaying(false);
+      }
+    }
+  };
+
   const { theme } = weddingConfig;
   const themeStyle = {
     '--wedding-bg-start': theme.gradientStart,
@@ -94,10 +127,20 @@ export default function App() {
         style={themeStyle}
         className="min-h-screen w-full text-[var(--wedding-cream)]"
       >
-        <TopBar onOpenReminder={() => setIsReminderOpen(true)} />
+        <TopBar
+          onOpenReminder={() => setIsReminderOpen(true)}
+          isMusicPlaying={isMusicPlaying}
+          onToggleMusic={() => void handleToggleMusic()}
+        />
 
         <main>
           <HeroSection countdown={countdown} />
+
+          <div className="mx-auto max-w-5xl px-6 sm:px-10">
+            <div className="h-px w-full bg-gradient-to-r from-transparent via-[var(--wedding-gold)]/30 to-transparent" />
+          </div>
+
+          <GallerySection />
 
           <div className="mx-auto max-w-5xl px-6 sm:px-10">
             <div className="h-px w-full bg-gradient-to-r from-transparent via-[var(--wedding-gold)]/30 to-transparent" />

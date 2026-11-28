@@ -1,11 +1,57 @@
 import { ArrowDown } from 'lucide-react';
-import { motion } from 'motion/react';
+import { motion, type Variants } from 'motion/react';
 import { weddingConfig } from '../config/weddingConfig';
 import { CountdownTime, padTwoDigits } from '../utils/invitationHelpers';
 
 interface HeroSectionProps {
   countdown: CountdownTime;
 }
+
+const LUXURY_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const heroContainerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.08,
+    },
+  },
+};
+
+const heroItemVariants: Variants = {
+  hidden: { opacity: 0, y: 22 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.85,
+      ease: LUXURY_EASE,
+    },
+  },
+};
+
+const coupleLockupVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.1,
+    },
+  },
+};
+
+const coupleNameVariants: Variants = {
+  hidden: { opacity: 0, y: 26 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.9,
+      ease: LUXURY_EASE,
+    },
+  },
+};
 
 export function HeroSection({ countdown }: HeroSectionProps) {
   const { couple, wedding } = weddingConfig;
@@ -25,12 +71,15 @@ export function HeroSection({ countdown }: HeroSectionProps) {
         }}
       />
 
-      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center">
+      <motion.div
+        variants={heroContainerVariants}
+        initial="hidden"
+        animate="visible"
+        className="relative z-10 mx-auto flex max-w-4xl flex-col items-center"
+      >
         {/* Typographic Ornament */}
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          variants={heroItemVariants}
           className="mb-8 flex items-center gap-4"
         >
           <span className="h-px w-10 bg-[var(--wedding-gold)]/55 sm:w-14" />
@@ -42,37 +91,40 @@ export function HeroSection({ countdown }: HeroSectionProps) {
         </motion.div>
 
         <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          variants={heroItemVariants}
           className="mb-8 text-xs font-medium uppercase tracking-[0.34em] text-[var(--wedding-gold)] sm:text-sm"
         >
           {couple.heroKicker}
         </motion.p>
 
-        {/* Grand Couple Names */}
+        {/* Grand Couple Names with staggered cascade */}
         <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          variants={coupleLockupVariants}
           className="font-serif font-normal uppercase tracking-[0.12em] text-[var(--wedding-cream)]"
         >
-          <span className="block text-[clamp(3.25rem,9vw,6.75rem)] leading-[0.95]">
+          <motion.span
+            variants={coupleNameVariants}
+            className="block text-[clamp(3.25rem,9vw,6.75rem)] leading-[0.95]"
+          >
             {couple.groomName}
-          </span>
-          <span className="my-2 block font-serif text-[clamp(2rem,4.5vw,3.25rem)] italic font-normal text-[var(--wedding-gold)] sm:my-3">
+          </motion.span>
+          <motion.span
+            variants={coupleNameVariants}
+            className="my-2 block font-serif text-[clamp(2rem,4.5vw,3.25rem)] italic font-normal text-[var(--wedding-gold)] sm:my-3"
+          >
             &amp;
-          </span>
-          <span className="block text-[clamp(3.25rem,9vw,6.75rem)] leading-[0.95]">
+          </motion.span>
+          <motion.span
+            variants={coupleNameVariants}
+            className="block text-[clamp(3.25rem,9vw,6.75rem)] leading-[0.95]"
+          >
             {couple.brideName}
-          </span>
+          </motion.span>
         </motion.h1>
 
         {/* Invitation Line */}
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          variants={heroItemVariants}
           className="mt-8 max-w-md whitespace-pre-line font-serif text-lg leading-relaxed tracking-wide text-[var(--wedding-cream)]/90 sm:mt-10 sm:text-xl"
         >
           {couple.invitationMessage}
@@ -80,9 +132,7 @@ export function HeroSection({ countdown }: HeroSectionProps) {
 
         {/* Date Line */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.36, ease: [0.16, 1, 0.3, 1] }}
+          variants={heroItemVariants}
           className="mt-8 flex items-center gap-4 text-xs font-medium uppercase tracking-[0.32em] text-[var(--wedding-gold)] sm:text-sm"
         >
           <span className="h-px w-6 bg-[var(--wedding-gold)]/45" />
@@ -91,12 +141,7 @@ export function HeroSection({ countdown }: HeroSectionProps) {
         </motion.div>
 
         {/* Subtle Hero Countdown */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.44, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-9"
-        >
+        <motion.div variants={heroItemVariants} className="mt-9">
           {countdown.isPast ? (
             <p className="text-xs uppercase tracking-[0.26em] text-[var(--wedding-muted)]">
               Celebration Day Has Arrived
@@ -144,12 +189,7 @@ export function HeroSection({ countdown }: HeroSectionProps) {
         </motion.div>
 
         {/* Primary CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.52, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-11"
-        >
+        <motion.div variants={heroItemVariants} className="mt-11">
           <a
             href="#wedding-details"
             className="group inline-flex min-h-[44px] items-center gap-3 border border-[var(--wedding-gold)] px-8 py-3.5 text-xs font-medium uppercase tracking-[0.24em] text-[var(--wedding-cream)] transition-colors duration-200 hover:bg-[var(--wedding-gold)] hover:text-[#380D20] whitespace-nowrap shrink-0"
@@ -162,7 +202,7 @@ export function HeroSection({ countdown }: HeroSectionProps) {
             />
           </a>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }
